@@ -1,0 +1,462 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Detail Project | Premium Automotive Detailing</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* HERO */
+.hero {
+    min-height: 380px;
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.25)),
+        url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=85");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 60px 9%;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 400;
+    letter-spacing: 10px;
+}
+
+.line {
+    width: 230px;
+    height: 1px;
+    background: white;
+    margin: 25px 0;
+}
+
+.tagline {
+    font-size: 12px;
+    letter-spacing: 6px;
+    color: #ccc;
+}
+
+.subtitle {
+    margin-top: 35px;
+    font-size: 11px;
+    letter-spacing: 5px;
+}
+
+/* COMING SOON */
+.coming-soon {
+    background: #f1f1f1;
+    color: #080808;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.coming-soon h2 {
+    font-size: clamp(35px, 8vw, 68px);
+    font-weight: 500;
+    letter-spacing: 12px;
+}
+
+.coming-soon p {
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-top: 15px;
+}
+
+.divider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 30px;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    width: 70px;
+    height: 1px;
+    background: #222;
+}
+
+/* INTRO */
+.intro {
+    text-align: center;
+    padding: 65px 20px 45px;
+}
+
+.section-title {
+    font-size: 13px;
+    letter-spacing: 6px;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.intro p {
+    max-width: 650px;
+    margin: auto;
+    color: #aaa;
+    font-size: 13px;
+    line-height: 2;
+    letter-spacing: 1px;
+}
+
+/* SERVICES */
+.services {
+    padding: 35px 8% 65px;
+}
+
+.services h2 {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 6px;
+    margin-bottom: 45px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.service {
+    border-top: 1px solid #777;
+    padding-top: 22px;
+}
+
+.service-number {
+    color: #888;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.service h3 {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    line-height: 1.8;
+}
+
+.service p {
+    color: #999;
+    font-size: 11px;
+    line-height: 1.8;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+/* BENEFITS */
+.benefits {
+    background: #ededed;
+    color: #111;
+    padding: 55px 8%;
+}
+
+.benefits h2 {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 6px;
+    margin-bottom: 40px;
+}
+
+.benefit-grid {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px 50px;
+}
+
+.benefit {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 18px;
+}
+
+.benefit-icon {
+    font-size: 25px;
+}
+
+.benefit h3 {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+}
+
+.benefit p {
+    font-size: 10px;
+    color: #666;
+    margin-top: 7px;
+    letter-spacing: 1px;
+}
+
+/* LOCATION */
+.location {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.location h2 {
+    font-size: 13px;
+    letter-spacing: 6px;
+    font-weight: 400;
+    margin-bottom: 22px;
+}
+
+.location p {
+    color: #aaa;
+    font-size: 12px;
+    line-height: 2;
+    letter-spacing: 2px;
+}
+
+/* SPECIAL OFFER */
+.offer {
+    background: #f1f1f1;
+    color: #080808;
+    padding: 35px 15px;
+    text-align: center;
+}
+
+.offer .small {
+    font-size: 11px;
+    letter-spacing: 5px;
+}
+
+.offer h2 {
+    font-size: clamp(35px, 7vw, 55px);
+    letter-spacing: 5px;
+    margin: 12px 0;
+}
+
+.offer p {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* CONTACT */
+.contact {
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+}
+
+.contact > p {
+    color: #999;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.contact a {
+    color: white;
+    text-decoration: none;
+}
+
+.contact a:hover {
+    color: #aaa;
+}
+
+.phone {
+    font-size: 24px;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+.socials {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.socials a {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.email {
+    margin-top: 25px;
+    color: #999;
+    font-size: 12px;
+}
+
+/* FOOTER */
+.footer {
+    border-top: 1px solid #333;
+    padding: 30px 15px;
+    text-align: center;
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* MOBILE */
+@media(max-width: 700px) {
+    .hero {
+        min-height: 300px;
+        padding: 40px 7%;
+    }
+
+    .hero h1 {
+        letter-spacing: 5px;
+    }
+
+    .coming-soon h2 {
+        letter-spacing: 5px;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .benefit-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .services {
+        padding-left: 10%;
+        padding-right: 10%;
+    }
+
+    .socials {
+        gap: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>THE DETAIL PROJECT</h1>
+        <div class="line"></div>
+        <p class="tagline">DETAIL. REFINE. PROTECT.</p>
+        <p class="subtitle">PREMIUM AUTOMOTIVE DETAILING</p>
+    </div>
+</section>
+
+<!-- COMING SOON -->
+<section class="coming-soon">
+    <h2>COMING SOON</h2>
+    <p>A NEW STANDARD IN AUTOMOTIVE DETAILING</p>
+    <div class="divider">
+        <span>PREMIUM CAR CARE</span>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+    <h2>OUR SERVICES</h2>
+
+    <div class="service-grid">
+
+        <div class="service">
+            <div class="service-number"></div>
+            <h3>VALETING & MAINTENANCE</h3>
+            <p>Professional vehicle cleaning and ongoing maintenance
+            to keep your car looking its best.</p>
+        </div>
+
+        <div class="service">
+            <div class="service-number"></div>
+            <h3>MACHINE POLISHING & PAINT CORRECTION</h3>
+            <p>Enhancing paintwork, restoring gloss and improving
+            the overall finish of your vehicle.</p>
+        </div>
+
+        <div class="service">
+            <div class="service-number"></div>
+            <h3>CERAMIC COATINGS & PROTECTION</h3>
+            <p>Premium surface protection designed to preserve
+            your vehicle's finish.</p>
+        </div>
+</section>
+<!-- OFFER -->
+<section class="offer">
+    <p class="small">INTRODUCTORY LAUNCH OFFER</p>
+    <h2>20% OFF</h2>
+    <p>YOUR FIRST BOOKING</p>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+    <h2>GET IN TOUCH</h2>
+    <p>ENQUIRIES & EARLY BOOKINGS NOW WELCOME</p>
+
+    <div class="phone">
+        <a href="tel:07467780917">07467 780917</a>
+    </div>
+
+    <div class="socials">
+        <a href="https://www.instagram.com/thedetailprojectltd/"
+           target="_blank">INSTAGRAM</a>
+
+        <a href="https://www.tiktok.com/@the.detail.projecr"
+           target="_blank">TIKTOK</a>
+    </div>
+
+    <p class="email">
+        EMAIL: thedetailproject@hotmail.com
+    </p>
+
+    <h2>WE COME TO YOU</h2>
+    <h2>KENT · ESSEX · SURROUNDING AREAS</h2>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    THE DETAIL PROJECT © 2026<br><br>
+    DETAIL. REFINE. PROTECT.
+</footer>
+
+</div>
+
+</body>
+</html>
