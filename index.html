@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,6 +6,8 @@
 
 <title>The Detail Project | Premium Automotive Detailing</title>
 
+<meta name="description" content="The Detail Project offers premium automotive detailing, machine polishing, paint correction and ceramic coatings across Kent and Essex.">
+
 <style>
 * {
     margin: 0;
@@ -14,10 +15,15 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background: #080808;
     color: white;
     font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
 }
 
 .container {
@@ -27,7 +33,7 @@ body {
 
 /* HERO */
 .hero {
-    min-height: 380px;
+    min-height: 480px;
     background:
         linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.25)),
         url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=85");
@@ -35,21 +41,24 @@ body {
     background-position: center;
     display: flex;
     align-items: center;
-    padding: 60px 9%;
+    padding: 70px 9%;
 }
 
 .hero-content {
     max-width: 750px;
+    width: 100%;
 }
 
 .hero h1 {
-    font-size: clamp(28px, 5vw, 52px);
+    font-size: clamp(27px, 5vw, 52px);
     font-weight: 400;
-    letter-spacing: 10px;
+    letter-spacing: 9px;
+    line-height: 1.3;
 }
 
 .line {
     width: 230px;
+    max-width: 70%;
     height: 1px;
     background: white;
     margin: 25px 0;
@@ -72,11 +81,11 @@ body {
     background: #f1f1f1;
     color: #080808;
     text-align: center;
-    padding: 55px 20px;
+    padding: 65px 20px;
 }
 
 .coming-soon h2 {
-    font-size: clamp(35px, 8vw, 68px);
+    font-size: clamp(32px, 8vw, 68px);
     font-weight: 500;
     letter-spacing: 12px;
 }
@@ -85,6 +94,7 @@ body {
     font-size: 12px;
     letter-spacing: 5px;
     margin-top: 15px;
+    line-height: 1.8;
 }
 
 .divider {
@@ -129,7 +139,7 @@ body {
 
 /* SERVICES */
 .services {
-    padding: 35px 8% 65px;
+    padding: 65px 8% 75px;
 }
 
 .services h2 {
@@ -179,7 +189,7 @@ body {
 .benefits {
     background: #ededed;
     color: #111;
-    padding: 55px 8%;
+    padding: 65px 8%;
 }
 
 .benefits h2 {
@@ -208,6 +218,7 @@ body {
 
 .benefit-icon {
     font-size: 25px;
+    flex-shrink: 0;
 }
 
 .benefit h3 {
@@ -247,17 +258,18 @@ body {
 .offer {
     background: #f1f1f1;
     color: #080808;
-    padding: 35px 15px;
+    padding: 45px 15px;
     text-align: center;
 }
 
 .offer .small {
     font-size: 11px;
     letter-spacing: 5px;
+    line-height: 1.8;
 }
 
 .offer h2 {
-    font-size: clamp(35px, 7vw, 55px);
+    font-size: clamp(38px, 7vw, 55px);
     letter-spacing: 5px;
     margin: 12px 0;
 }
@@ -269,7 +281,7 @@ body {
 
 /* CONTACT */
 .contact {
-    padding: 65px 20px;
+    padding: 75px 20px;
     text-align: center;
 }
 
@@ -278,6 +290,7 @@ body {
     font-weight: 400;
     letter-spacing: 6px;
     margin-bottom: 20px;
+    line-height: 1.8;
 }
 
 .contact > p {
@@ -285,6 +298,7 @@ body {
     font-size: 12px;
     letter-spacing: 2px;
     margin-bottom: 30px;
+    line-height: 1.8;
 }
 
 .contact a {
@@ -307,18 +321,27 @@ body {
     justify-content: center;
     gap: 35px;
     flex-wrap: wrap;
-    margin: 25px 0;
+    margin: 30px 0;
 }
 
 .socials a {
     font-size: 12px;
     letter-spacing: 2px;
+    padding: 10px;
 }
 
 .email {
     margin-top: 25px;
     color: #999;
     font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.contact .areas {
+    margin-top: 35px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    line-height: 2;
 }
 
 /* FOOTER */
@@ -329,26 +352,113 @@ body {
     color: #777;
     font-size: 10px;
     letter-spacing: 3px;
+    line-height: 1.8;
 }
 
-/* MOBILE */
-@media(max-width: 700px) {
+/* TABLET */
+@media (max-width: 900px) {
     .hero {
-        min-height: 300px;
-        padding: 40px 7%;
+        min-height: 400px;
+    }
+
+    .service-grid {
+        gap: 22px;
     }
 
     .hero h1 {
-        letter-spacing: 5px;
+        letter-spacing: 6px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+    .hero {
+        min-height: 360px;
+        padding: 45px 7%;
+        background-position: 58% center;
+    }
+
+    .hero h1 {
+        font-size: clamp(25px, 8vw, 36px);
+        letter-spacing: 4px;
+        line-height: 1.4;
+        max-width: 340px;
+    }
+
+    .line {
+        margin: 22px 0;
+        width: 150px;
+    }
+
+    .tagline {
+        font-size: 10px;
+        letter-spacing: 4px;
+    }
+
+    .subtitle {
+        margin-top: 25px;
+        font-size: 9px;
+        letter-spacing: 3px;
+        line-height: 1.8;
+    }
+
+    .coming-soon {
+        padding: 55px 18px;
     }
 
     .coming-soon h2 {
+        font-size: clamp(30px, 9vw, 44px);
         letter-spacing: 5px;
+    }
+
+    .coming-soon p {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .divider {
+        gap: 12px;
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .divider::before,
+    .divider::after {
+        width: 35px;
+    }
+
+    .services {
+        padding: 55px 8% 60px;
+    }
+
+    .services h2,
+    .benefits h2 {
+        font-size: 12px;
+        letter-spacing: 4px;
+        margin-bottom: 35px;
     }
 
     .service-grid {
         grid-template-columns: 1fr;
-        gap: 30px;
+        gap: 35px;
+    }
+
+    .service {
+        padding-top: 20px;
+    }
+
+    .service h3 {
+        font-size: 13px;
+        letter-spacing: 1.5px;
+    }
+
+    .service p {
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    .benefits {
+        padding: 50px 8%;
     }
 
     .benefit-grid {
@@ -356,13 +466,114 @@ body {
         gap: 25px;
     }
 
-    .services {
-        padding-left: 10%;
-        padding-right: 10%;
+    .benefit {
+        gap: 15px;
+    }
+
+    .benefit h3 {
+        font-size: 11px;
+    }
+
+    .benefit p {
+        font-size: 10px;
+        line-height: 1.7;
+    }
+
+    .location {
+        padding: 50px 20px;
+    }
+
+    .location h2 {
+        font-size: 12px;
+        letter-spacing: 4px;
+    }
+
+    .location p {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .offer {
+        padding: 40px 15px;
+    }
+
+    .offer .small {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .offer h2 {
+        font-size: 42px;
+        letter-spacing: 4px;
+    }
+
+    .offer p {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .contact {
+        padding: 55px 18px;
+    }
+
+    .contact h2 {
+        font-size: 13px;
+        letter-spacing: 4px;
+    }
+
+    .contact > p {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .phone {
+        font-size: 23px;
+        letter-spacing: 2px;
     }
 
     .socials {
-        gap: 20px;
+        gap: 12px;
+    }
+
+    .socials a {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    .email {
+        font-size: 11px;
+    }
+
+    .contact .areas {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .footer {
+        font-size: 9px;
+        letter-spacing: 2px;
+        padding: 25px 12px;
+    }
+}
+
+/* SMALL PHONES */
+@media (max-width: 380px) {
+    .hero h1 {
+        font-size: 25px;
+        letter-spacing: 3px;
+    }
+
+    .coming-soon h2 {
+        font-size: 29px;
+        letter-spacing: 3px;
+    }
+
+    .coming-soon p {
+        font-size: 9px;
+    }
+
+    .phone {
+        font-size: 20px;
     }
 }
 </style>
@@ -398,26 +609,35 @@ body {
     <div class="service-grid">
 
         <div class="service">
-            <div class="service-number"></div>
+            <div class="service-number">01 /</div>
             <h3>VALETING & MAINTENANCE</h3>
-            <p>Professional vehicle cleaning and ongoing maintenance
-            to keep your car looking its best.</p>
+            <p>
+                Professional vehicle cleaning and ongoing maintenance
+                to keep your car looking its best.
+            </p>
         </div>
 
         <div class="service">
-            <div class="service-number"></div>
+            <div class="service-number">02 /</div>
             <h3>MACHINE POLISHING & PAINT CORRECTION</h3>
-            <p>Enhancing paintwork, restoring gloss and improving
-            the overall finish of your vehicle.</p>
+            <p>
+                Enhancing paintwork, restoring gloss and improving
+                the overall finish of your vehicle.
+            </p>
         </div>
 
         <div class="service">
-            <div class="service-number"></div>
+            <div class="service-number">03 /</div>
             <h3>CERAMIC COATINGS & PROTECTION</h3>
-            <p>Premium surface protection designed to preserve
-            your vehicle's finish.</p>
+            <p>
+                Premium surface protection designed to preserve
+                your vehicle's finish.
+            </p>
         </div>
+
+    </div>
 </section>
+
 <!-- OFFER -->
 <section class="offer">
     <p class="small">INTRODUCTORY LAUNCH OFFER</p>
@@ -436,23 +656,24 @@ body {
 
     <div class="socials">
         <a href="https://www.instagram.com/thedetailprojectltd/"
-           target="_blank">INSTAGRAM</a>
+           target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
 
         <a href="https://www.tiktok.com/@the.detail.projecr"
-           target="_blank">TIKTOK</a>
+           target="_blank" rel="noopener noreferrer">TIKTOK</a>
     </div>
 
     <p class="email">
         EMAIL: thedetailproject@hotmail.com
     </p>
 
-    <h2>WE COME TO YOU</h2>
-    <h2>KENT · ESSEX · SURROUNDING AREAS</h2>
+    <h2 style="margin-top:45px;">WE COME TO YOU</h2>
+    <p class="areas">KENT · ESSEX · SURROUNDING AREAS</p>
 </section>
 
 <!-- FOOTER -->
 <footer class="footer">
-    THE DETAIL PROJECT © 2026<br><br>
+    THE DETAIL PROJECT © 2026
+    <br><br>
     DETAIL. REFINE. PROTECT.
 </footer>
 
